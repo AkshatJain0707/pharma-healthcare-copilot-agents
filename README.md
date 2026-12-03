@@ -4,7 +4,7 @@ A domain-organized library of **60 standalone Microsoft Copilot Studio AI Agents
 
 Every agent is **100% standalone** (zero cross-agent handoffs or dependencies), verified strictly under Copilot Studio's **8,000-character instruction limit**, and audited for evidence discipline and zero metric fabrication.
 
-> Start here: **[00_AGENT_CATALOG.md](./00_AGENT_CATALOG.md)** for the full 60-agent directory and file map.
+> Start here: **[HOW_TO_USE_COPILOT_STUDIO.md](./HOW_TO_USE_COPILOT_STUDIO.md)** (step-by-step beginner guide) · **[00_AGENT_CATALOG.md](./00_AGENT_CATALOG.md)** (full 60-agent directory & file map).
 
 ## Domain Architecture (10 Domains · 60 Agents)
 
