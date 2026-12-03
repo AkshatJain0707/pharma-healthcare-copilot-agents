@@ -1,0 +1,93 @@
+openapi: 3.0.1
+info:
+  title: ClinicalTrials.gov Study Search
+  description: >
+    Read-only search of the public ClinicalTrials.gov registry (API version 2).
+    Use to find trials by condition, intervention, or sponsor and to read a single
+    record by NCT number. Data is entered by trial sponsors and is not independently
+    verified. This spec is optional and has not been tested in every tenant.
+  version: "2"
+servers:
+  - url: https://clinicaltrials.gov/api/v2
+paths:
+  /studies:
+    get:
+      operationId: SearchStudies
+      summary: Search trials
+      description: >
+        Call when the user wants a list of trials for a condition, drug, or sponsor.
+        Do not call for a single known NCT number, use GetStudy for that.
+      parameters:
+        - name: query.cond
+          in: query
+          description: Condition or disease, for example "multiple myeloma".
+          schema:
+            type: string
+        - name: query.intr
+          in: query
+          description: Intervention or drug name, for example "daratumumab".
+          schema:
+            type: string
+        - name: query.term
+          in: query
+          description: Free text search across the record.
+          schema:
+            type: string
+        - name: query.spons
+          in: query
+          description: Sponsor or collaborator name.
+          schema:
+            type: string
+        - name: filter.overallStatus
+          in: query
+          description: Comma separated statuses, for example RECRUITING,ACTIVE_NOT_RECRUITING.
+          schema:
+            type: string
+        - name: fields
+          in: query
+          description: >
+            Comma separated field names to return. Suggested:
+            NCTId,BriefTitle,OverallStatus,Phase,EnrollmentCount,EnrollmentType,
+            PrimaryCompletionDate,PrimaryCompletionDateType,CompletionDate,
+            LeadSponsorName,LastUpdatePostDate,ResultsFirstPostDate,Condition,InterventionName.
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          description: Number of records to return. Keep at 20 or less.
+          schema:
+            type: integer
+            default: 20
+        - name: countTotal
+          in: query
+          description: Set to true to include the total number of matches.
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: A page of matching studies.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /studies/{nctId}:
+    get:
+      operationId: GetStudy
+      summary: Read one trial record
+      description: Call when the user gives an NCT number or you need the full record of one trial.
+      parameters:
+        - name: nctId
+          in: path
+          required: true
+          description: The NCT identifier, for example NCT01234567.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: One study record.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
