@@ -32,7 +32,6 @@ Each agent directory contains:
 
 Additional folders:
 - [`_shared_references`](./_shared_references) — Preserved shared evidence, ethics, and forecasting standards.
-- [`agent-os-architect`](./agent-os-architect) — Agent engineering architecture skill.
 
 ## License
 

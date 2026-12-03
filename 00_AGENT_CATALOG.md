@@ -17,7 +17,6 @@ Updated 4 December 2026. Every agent is **100% standalone** (zero cross-agent ha
 | [09_Consulting_QA_and_AI_Governance](./09_Consulting_QA_and_AI_Governance/00_DOMAIN_README.md) | Consulting Delivery, Quality Assurance & Enterprise AI Governance | 4 |
 | [10_Business_Analysis_and_Pharma_Consulting](./10_Business_Analysis_and_Pharma_Consulting/00_DOMAIN_README.md) | Business Analysis & Pharma/Healthcare Management Consulting | 7 |
 | _shared_references | Preserved Legacy Shared Standards & Research Logs | Reference docs |
-| agent-os-architect | Agent Engineering Meta-Skill (Untouched) | Skill |
 
 ## Full Domain & Agent Breakdown
 
